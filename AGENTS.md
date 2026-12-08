@@ -15,5 +15,5 @@ README, config and template edits made here are what the Hugging Face upload pub
 ## Conventions
 
 1. No internal hostnames, paths, tracker labels or session references in any file here: everything is public.
-2. The engine and run kit: https://github.com/Lumnus/b70-flash-next. The drafter: `Lumnus/Qwen4-35B-A3B-Dflash2-INT8`.
+2. The engine and run kit: https://github.com/Lumnus/b70-flash-next/tree/b70.8-rc2 (branch `b70.8-rc2`). The drafter: `Lumnus/Qwen4-35B-A3B-Dflash2-INT8`.
 3. Direct to `main`, no private branches. This repository is canonical on Forgejo and mirrored to GitHub; push to Forgejo only.
