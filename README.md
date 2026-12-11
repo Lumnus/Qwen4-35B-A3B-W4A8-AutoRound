@@ -25,11 +25,11 @@ A standard AutoRound W4A8 checkpoint of [Qwen/Qwen4-35B-A3B](https://huggingface
 
 ## Who it is for
 
-Recommended for Intel Arc Pro B70 users with the kit [github.com/Lumnus/b70-flash-next](https://github.com/Lumnus/b70-flash-next/tree/b70.8-rc2) (branch `b70.8-rc2`, which carries the release presets). Useful on any GPU with INT4/INT8 support (other Intel, AMD, NVIDIA Ampere such as the RTX 3090, and newer) with any engine that loads AutoRound / compressed-tensors INT4/INT8 checkpoints.
+Recommended for Intel Arc Pro B70 users with the kit [github.com/Lumnus/b70-flash-next](https://github.com/Lumnus/b70-flash-next/tree/v0.35.0-b70.8) (release `v0.35.0-b70.8`, which carries the presets). Useful on any GPU with INT4/INT8 support (other Intel, AMD, NVIDIA Ampere such as the RTX 3090, and newer) with any engine that loads AutoRound / compressed-tensors INT4/INT8 checkpoints.
 
 ## Quick start
 
-Kit presets on the `b70.8-rc2` branch (2 cards or 1 card, 262,144 context):
+Kit presets in release `v0.35.0-b70.8` (2 cards or 1 card, 262,144 context):
 
 ```bash
 MODEL_PATH=<MODEL_PATH> VENV=/opt/b70/venv VLLM_TREE=/opt/b70/vllm-l35 \
