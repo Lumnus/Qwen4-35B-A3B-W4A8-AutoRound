@@ -23,23 +23,21 @@ tags:
 
 A standard AutoRound W4A8 checkpoint of [Qwen/Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) in compressed-tensors format: int4 routed experts, INT8 (W8A8) for the dense parts, the MTP head and the PLE n-gram table (shipped as INT8, 21 GB), per-token dynamic INT8 activations. Router and vision tower stay BF16 as in the base. Produced with Lumnus' [AutoRound fork](https://github.com/Lumnus/auto-round), with the INT8 activation rounding in the tuning loop (200 iterations).
 
-## Who it is for
+## Where it runs
 
-Recommended for Intel Arc Pro B70 users with the kit [github.com/Lumnus/b70-flash-next](https://github.com/Lumnus/b70-flash-next/tree/v0.35.0-b70.8) (release `v0.35.0-b70.8`, which carries the presets). Useful on any GPU with INT4/INT8 support (other Intel, AMD, NVIDIA Ampere such as the RTX 3090, and newer) with any engine that loads AutoRound / compressed-tensors INT4/INT8 checkpoints.
+A universal checkpoint, not tied to any one engine or GPU. It loads in any vLLM or other engine that reads AutoRound / compressed-tensors INT4/INT8 checkpoints, on any GPU with INT8 and INT4 math: Intel, AMD, NVIDIA Ampere (RTX 3090) and newer. The INT8 PLE table is `ple_ngram_int8_rowscale.safetensors`. On Intel Arc Pro B70 the kit [Lumnus/b70-flash-next](https://github.com/Lumnus/b70-flash-next) adds tuned presets.
 
 ## Quick start
 
-Kit presets in release `v0.35.0-b70.8` (2 cards or 1 card, 262,144 context):
+```bash
+vllm serve Lumnus/Qwen4-35B-A3B-W4A8-AutoRound --trust-remote-code
+```
+
+On Intel Arc Pro B70, with the kit (2 cards or 1 card, 262,144 context):
 
 ```bash
 MODEL_PATH=<MODEL_PATH> VENV=/opt/b70/venv VLLM_TREE=/opt/b70/vllm-l35 \
   l35/engine/serve.sh qwen4-35b-a3b q4m2-l35d8d-8   # 1 card: q4m1-l35d8d-8
-```
-
-Generic path, any engine with the support above (the INT8 PLE table is `ple_ngram_int8_rowscale.safetensors`):
-
-```bash
-vllm serve Lumnus/Qwen4-35B-A3B-W4A8-AutoRound --trust-remote-code
 ```
 
 ## Results
