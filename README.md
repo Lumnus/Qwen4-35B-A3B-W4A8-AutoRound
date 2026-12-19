@@ -25,12 +25,19 @@ A standard AutoRound W4A8 checkpoint of [Qwen/Qwen4-35B-A3B](https://huggingface
 
 ## Where it runs
 
-A universal checkpoint, not tied to any one engine or GPU. It loads in any vLLM or other engine that reads AutoRound / compressed-tensors INT4/INT8 checkpoints, on any GPU with INT8 and INT4 math: Intel, AMD, NVIDIA Ampere (RTX 3090) and newer. The INT8 PLE table is `ple_ngram_int8_rowscale.safetensors`. On Intel Arc Pro B70 the kit [Lumnus/b70-flash-next](https://github.com/Lumnus/b70-flash-next) adds tuned presets.
+A universal checkpoint, not tied to any one GPU: INT4/INT8 AutoRound weights in compressed-tensors format, for any GPU with INT8 and INT4 math: Intel, AMD, NVIDIA Ampere (RTX 3090) and newer. The engine has to read the INT8 PLE table; ours does, stock vLLM has no loader for it. On Intel Arc Pro B70 the kit [Lumnus/b70-flash-next](https://github.com/Lumnus/b70-flash-next) adds tuned presets.
+
+## The INT8 PLE table
+
+`ple_ngram_int8_rowscale.safetensors` (21.1 GB) is the only n-gram table in this repository. Each row is its int8 values followed by one float32 scale (`x = q * scale`); the format, the builder and the loader are in [docs/ple-int8.md](https://github.com/Lumnus/b70-flash-next/blob/main/docs/ple-int8.md) and the `l35` branch of [Lumnus/vllm](https://github.com/Lumnus/vllm/tree/l35). Use our fork, or port the loader to your engine. The standard BF16 table is in the base, [Qwen/Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B).
 
 ## Quick start
 
+With [Lumnus/vllm](https://github.com/Lumnus/vllm/tree/l35), from a local download:
+
 ```bash
-vllm serve Lumnus/Qwen4-35B-A3B-W4A8-AutoRound --trust-remote-code
+vllm serve <MODEL_PATH> --trust-remote-code \
+  --engram-config '{"cpu_offload":true,"int8_table_path":"<MODEL_PATH>/ple_ngram_int8_rowscale.safetensors"}'
 ```
 
 On Intel Arc Pro B70, with the kit (2 cards or 1 card, 262,144 context):
