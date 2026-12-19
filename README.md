@@ -25,11 +25,11 @@ A standard AutoRound W4A8 checkpoint of [Qwen/Qwen4-35B-A3B](https://huggingface
 
 ## Where it runs
 
-A universal checkpoint, not tied to any one GPU: INT4/INT8 AutoRound weights in compressed-tensors format, for any GPU with INT8 and INT4 math: Intel, AMD, NVIDIA Ampere (RTX 3090) and newer. The engine has to read the INT8 PLE table; ours does, stock vLLM has no loader for it. On Intel Arc Pro B70 the kit [Lumnus/b70-flash-next](https://github.com/Lumnus/b70-flash-next) adds tuned presets.
+A universal checkpoint, not tied to any one GPU: INT4/INT8 AutoRound weights in compressed-tensors format, for any GPU with INT8 and INT4 math: Intel, AMD, NVIDIA Ampere (RTX 3090) and newer. The engine has to read the INT8 PLE table; our fork does on Intel GPUs, stock vLLM has no loader for it on any GPU. On Intel Arc Pro B70 the kit [Lumnus/b70-flash-next](https://github.com/Lumnus/b70-flash-next) adds tuned presets.
 
 ## The INT8 PLE table
 
-`ple_ngram_int8_rowscale.safetensors` (21.1 GB) is the only n-gram table in this repository. Each row is its int8 values followed by one float32 scale (`x = q * scale`); the format, the builder and the loader are in [docs/ple-int8.md](https://github.com/Lumnus/b70-flash-next/blob/main/docs/ple-int8.md) and the `l35` branch of [Lumnus/vllm](https://github.com/Lumnus/vllm/tree/l35). Use our fork, or port the loader to your engine. The standard BF16 table is in the base, [Qwen/Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B).
+`ple_ngram_int8_rowscale.safetensors` (21.1 GB) is the only n-gram table in this repository. Each row is its int8 values followed by one float32 scale (`x = q * scale`); the format, the builder and the loader are in [docs/ple-int8.md](https://github.com/Lumnus/b70-flash-next/blob/main/docs/ple-int8.md) and the `l35` branch of [Lumnus/vllm](https://github.com/Lumnus/vllm/tree/l35). To run it on NVIDIA or AMD, port the loader. The standard BF16 table is in the base, [Qwen/Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B).
 
 ## Quick start
 
